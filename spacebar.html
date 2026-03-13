@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Spacebar Test</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <div class="grid-bg"></div>
+    <h1 class="title">Spacebar <span class="gradient-text">Test</span></h1>
+    <div class="stats-container">
+        <div class="stat-pill"><h2 id="timer">5</h2><p>Time</p></div>
+        <div class="stat-pill"><h2 id="score">0</h2><p>Hits</p></div>
+    </div>
+    <div id="clickArea"><h2 id="hint">PRESS SPACEBAR</h2></div>
+    <div class="history-section"><h3>HISTORY</h3><ul id="historyList"></ul></div>
+    <div id="popup" class="popup"><div class="popupBox"><h2>COMPLETE</h2><h1 id="finalRes">0 HPS</h1><button onclick="location.reload()">TRY AGAIN</button></div></div>
+    <a href="index.html" class="back">← RETURN</a>
+    <script src="spacebar.js"></script>
+</body>
+</html>

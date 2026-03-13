@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+
+:root {
+    --primary: #00f7ff;
+    --secondary: #7000ff;
+    --accent: #ff0055;
+    --bg: #050508;
+    --glass: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-dim: #94a3b8;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg);
+    color: white;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Background Visuals */
+.grid-bg {
+    position: fixed;
+    inset: 0;
+    background-image: linear-gradient(var(--glass-border) 1px, transparent 1px), 
+                      linear-gradient(90deg, var(--glass-border) 1px, transparent 1px);
+    background-size: 50px 50px;
+    mask-image: radial-gradient(circle, black, transparent 85%);
+    z-index: -1;
+    opacity: 0.5;
+}
+
+/* Titles */
+.title {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 800;
+    margin-top: 40px;
+    letter-spacing: -2px;
+    background: linear-gradient(to right, #fff, var(--primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.gradient-text { background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* Horizontal Stats Layout */
+.stats-container {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    margin: 30px 0;
+    width: 100%;
+    max-width: 800px;
+    justify-content: center;
+}
+
+.stat-pill {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    padding: 15px 30px;
+    border-radius: 20px;
+    text-align: center;
+    flex: 1;
+    min-width: 120px;
+    transition: 0.3s;
+}
+
+.stat-pill h2 { margin: 0; font-size: 2rem; color: var(--primary); }
+.stat-pill p { margin: 5px 0 0; font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; }
+
+/* Interactive Zones */
+#clickArea, #reactionBox {
+    width: 90%;
+    max-width: 850px;
+    height: 400px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 2px solid var(--glass-border);
+    border-radius: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#clickArea:active { transform: scale(0.98); background: rgba(0, 247, 255, 0.05); }
+
+/* Popup UI */
+.popup {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.95);
+    display: none; place-items: center; z-index: 1000;
+    backdrop-filter: blur(15px);
+}
+
+.popupBox {
+    background: #0f0f13; border: 1px solid var(--glass-border);
+    padding: 60px; border-radius: 40px; text-align: center;
+    box-shadow: 0 0 50px rgba(0,0,0,0.5);
+}
+
+/* Ranking Badge */
+.rank-badge {
+    padding: 10px 25px; border-radius: 100px; font-weight: 800;
+    margin-top: 20px; display: inline-block; text-transform: uppercase;
+}
+
+/* History List */
+.history-section { width: 100%; max-width: 450px; margin-top: 40px; }
+.history-section h3 { text-align: center; color: var(--text-dim); font-size: 0.9rem; }
+.history-section ul { list-style: none; padding: 0; }
+.history-section li {
+    background: var(--glass); margin-bottom: 10px; padding: 15px 25px;
+    border-radius: 15px; display: flex; justify-content: space-between;
+    border-left: 4px solid var(--secondary);
+}
+
+/* Visual FX */
+.ripple {
+    position: absolute; border-radius: 50%; background: rgba(0, 247, 255, 0.3);
+    transform: scale(0); animation: ripple-fx 0.5s linear; pointer-events: none;
+}
+@keyframes ripple-fx { to { transform: scale(4); opacity: 0; } }
+
+button {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: black; border: none; padding: 15px 40px; border-radius: 15px;
+    font-weight: 800; cursor: pointer; transition: 0.3s;
+}
+button:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0, 247, 255, 0.3); }
+
+.back { margin: 40px 0; color: var(--text-dim); text-decoration: none; font-weight: 600; }
+.back:hover { color: var(--primary); }
